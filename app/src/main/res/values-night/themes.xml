@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.FinalProject" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/canvas_red</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:statusBarColor">@color/canvas_red</item>
+        <item name="android:windowBackground">@color/canvas_bg</item>
+    </style>
+</resources>
