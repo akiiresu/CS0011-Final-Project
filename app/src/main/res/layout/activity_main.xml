@@ -1,159 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/main"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    android:orientation="vertical">
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/canvas_bg">
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:clipToPadding="false" android:paddingBottom="96dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp" android:paddingBottom="100dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Good day, Teacher" android:textColor="@color/canvas_text_light" android:textSize="14sp" />
+                    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" app:title="Attendance" app:titleTextColor="@color/canvas_dark" app:subtitleTextColor="@color/canvas_text_light" />
+                </LinearLayout>
+                <FrameLayout android:id="@+id/profileAvatar" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="8dp" android:background="@drawable/bg_badge" android:contentDescription="Change Profile Picture" android:clickable="true" android:focusable="true">
+                    <TextView android:id="@+id/profileInitial" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:text="T" android:textColor="@color/brand_green" android:textSize="20sp" android:textStyle="bold" />
+                    <ImageView android:id="@+id/profileImage" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:background="@drawable/bg_badge" android:visibility="gone" android:contentDescription="Teacher profile picture" />
+                </FrameLayout>
+            </LinearLayout>
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="@color/canvas_red"
-        app:title="Attendance"
-        app:titleTextColor="@color/white" />
+            <LinearLayout android:id="@+id/summaryRow" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:orientation="horizontal">
+                <LinearLayout android:layout_width="0dp" android:layout_height="92dp" android:layout_weight="1" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="12dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Classes" android:textColor="@color/canvas_text_light" android:textSize="12sp" />
+                    <TextView android:id="@+id/tvClasses" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="0" android:textColor="@color/canvas_dark" android:textSize="25sp" android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="92dp" android:layout_marginStart="8dp" android:layout_weight="1" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="12dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Present" android:textColor="@color/canvas_text_light" android:textSize="12sp" />
+                    <TextView android:id="@+id/tvPresent" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="0" android:textColor="@color/canvas_dark" android:textSize="25sp" android:textStyle="bold" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="92dp" android:layout_marginStart="8dp" android:layout_weight="1" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="12dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Absent" android:textColor="@color/canvas_text_light" android:textSize="12sp" />
+                    <TextView android:id="@+id/tvAbsent" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="0" android:textColor="@color/canvas_dark" android:textSize="25sp" android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:background="@color/white"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="Your classes" android:textColor="@color/canvas_dark" android:textSize="20sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Select a section to manage attendance" android:textColor="@color/canvas_text_light" android:textSize="13sp" />
+            <LinearLayout android:id="@+id/sectionCards" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="vertical" />
 
-        <TextView
-            android:id="@+id/tvPrev"
-            android:layout_width="56dp"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:text="‹"
-            android:textColor="@color/canvas_blue"
-            android:textSize="28sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="Attendance activity" android:textColor="@color/canvas_dark" android:textSize="20sp" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="16dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:id="@+id/tvPrev" android:layout_width="48dp" android:layout_height="48dp" android:gravity="center" android:text="‹" android:textColor="@color/canvas_dark" android:textSize="28sp" android:contentDescription="Previous day" />
+                    <TextView android:id="@+id/tvDate" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textColor="@color/canvas_dark" android:textSize="15sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/tvNext" android:layout_width="48dp" android:layout_height="48dp" android:gravity="center" android:text="›" android:textColor="@color/canvas_dark" android:textSize="28sp" android:contentDescription="Next day" />
+                </LinearLayout>
+                <GridLayout android:id="@+id/calendarView" android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="7" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="● Present" android:textColor="@color/status_present" android:textSize="11sp" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="● Absent" android:textColor="@color/status_absent" android:textSize="11sp" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="● Late" android:textColor="@color/status_late" android:textSize="11sp" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="○ Unmarked" android:textColor="@color/status_none" android:textSize="11sp" />
+                </LinearLayout>
+            </LinearLayout>
 
-        <TextView
-            android:id="@+id/tvDate"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:textColor="@color/canvas_dark"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_card" android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Selected day" android:textColor="@color/canvas_dark" android:textSize="18sp" android:textStyle="bold" />
+                <LinearLayout android:id="@+id/daySessions" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="vertical" />
+            </LinearLayout>
 
-        <TextView
-            android:id="@+id/tvNext"
-            android:layout_width="56dp"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:text="›"
-            android:textColor="@color/canvas_blue"
-            android:textSize="28sp" />
-    </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="Class roster" android:textColor="@color/canvas_dark" android:textSize="20sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Tap a student to update their status" android:textColor="@color/canvas_text_light" android:textSize="13sp" />
+            <LinearLayout android:id="@+id/emptyState" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:background="@drawable/bg_card" android:gravity="center" android:orientation="vertical" android:padding="28dp" android:visibility="gone">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No students yet" android:textColor="@color/canvas_dark" android:textSize="18sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Enroll students to start taking attendance." android:textColor="@color/canvas_text_light" />
+                <Button android:id="@+id/btnEnrollEmpty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:backgroundTint="@color/canvas_dark" android:text="Enroll students" android:textColor="@color/white" />
+            </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/recycler" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:nestedScrollingEnabled="false" />
 
-    <CalendarView
-        android:id="@+id/calendarView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/white"
-        android:visibility="gone" />
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/canvas_border" />
-
-    <LinearLayout
-        android:id="@+id/summaryRow"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/white"
-        android:orientation="horizontal"
-        android:padding="12dp">
-
-        <TextView
-            android:id="@+id/tvPresent"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:textColor="@color/status_present"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvLate"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:textColor="@color/status_late"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvAbsent"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:textColor="@color/status_absent"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recycler"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@color/white"
-            android:clipToPadding="false"
-            android:paddingBottom="88dp" />
-
-        <LinearLayout
-            android:id="@+id/emptyState"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@color/white"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="32dp"
-            android:visibility="gone">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="No students yet"
-                android:textColor="@color/canvas_dark"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Enroll students to start taking attendance."
-                android:textColor="@color/canvas_text_light" />
-
-            <Button
-                android:id="@+id/btnEnrollEmpty"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:backgroundTint="@color/canvas_blue"
-                android:text="Enroll students" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="Attendance breakdown" android:textColor="@color/canvas_dark" android:textSize="20sp" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:background="@drawable/bg_card" android:gravity="center_vertical" android:orientation="horizontal" android:padding="18dp">
+                <com.example.finalproject.DonutChartView android:id="@+id/donutChart" android:layout_width="150dp" android:layout_height="150dp" />
+                <LinearLayout android:id="@+id/statsLegend" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:layout_weight="1" android:orientation="vertical" />
+                <TextView android:id="@+id/tvLate" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+            </LinearLayout>
         </LinearLayout>
-
-        <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-            android:id="@+id/fabEnroll"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="bottom|end"
-            android:layout_margin="16dp"
-            android:backgroundTint="@color/canvas_blue"
-            android:text="Enroll"
-            android:textColor="@color/white" />
-    </FrameLayout>
-</LinearLayout>
+    </ScrollView>
+    <View android:id="@+id/fabScrim" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#99000000" android:visibility="gone" />
+    <LinearLayout android:id="@+id/fabMenu" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|end" android:layout_marginEnd="20dp" android:layout_marginBottom="88dp" android:gravity="end" android:orientation="vertical" android:visibility="gone" />
+    <ImageView android:id="@+id/fabEnroll" android:layout_width="56dp" android:layout_height="56dp" android:layout_gravity="bottom|end" android:layout_margin="20dp" android:background="@drawable/bg_badge" android:backgroundTint="@color/brand_green" android:padding="16dp" android:src="@drawable/ic_fab_plus" android:contentDescription="Open teacher actions" />
+</FrameLayout>

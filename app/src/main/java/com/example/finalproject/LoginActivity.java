@@ -10,6 +10,7 @@ import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.core.content.ContextCompat;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -41,6 +42,21 @@ public class LoginActivity extends AppCompatActivity {
                 this, R.array.login_roles, android.R.layout.simple_spinner_item);
         roleAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         roleSpinner.setAdapter(roleAdapter);
+
+        TextView teacherTab = findViewById(R.id.tabTeacher);
+        TextView studentTab = findViewById(R.id.tabStudent);
+        View.OnClickListener selectRole = v -> {
+            boolean teacher = v.getId() == R.id.tabTeacher;
+            roleSpinner.setSelection(teacher ? 0 : 1);
+            teacherTab.setBackgroundResource(teacher ? R.drawable.bg_pill : 0);
+            studentTab.setBackgroundResource(teacher ? 0 : R.drawable.bg_pill);
+            teacherTab.setTextColor(ContextCompat.getColor(this, teacher ? R.color.white : R.color.canvas_text_light));
+            studentTab.setTextColor(ContextCompat.getColor(this, teacher ? R.color.canvas_text_light : R.color.white));
+            errorText.setVisibility(View.GONE);
+        };
+        teacherTab.setOnClickListener(selectRole);
+        studentTab.setOnClickListener(selectRole);
+        teacherTab.performClick();
 
         Button loginButton = findViewById(R.id.btnLogin);
         loginButton.setOnClickListener(v -> attemptLogin());

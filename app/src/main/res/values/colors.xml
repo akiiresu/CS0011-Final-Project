@@ -1,14 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="canvas_red">#E72429</color>
-    <color name="canvas_dark">#2D3B45</color>
-    <color name="canvas_blue">#0374B5</color>
-    <color name="canvas_bg">#F5F5F5</color>
-    <color name="canvas_border">#C7CDD1</color>
-    <color name="canvas_text_light">#6B7780</color>
-    <color name="status_present">#0B874B</color>
-    <color name="status_late">#CF4A00</color>
-    <color name="status_absent">#E0061F</color>
-    <color name="status_none">#9EA6AD</color>
+    <color name="canvas_red">#005A32</color>
+    <color name="canvas_dark">#11181C</color>
+    <color name="canvas_blue">#1B7A4E</color>
+    <color name="canvas_bg">#F8F9F7</color>
+    <color name="canvas_surface">#EFF3F0</color>
+    <color name="canvas_border">#DDE5DF</color>
+    <color name="canvas_text_light">#6B7280</color>
+    <color name="brand_green">#005A32</color>
+    <color name="emerald">#1B7A4E</color>
+    <color name="mint_soft">#E6F2EC</color>
+    <color name="academic_gold">#D99B06</color>
+    <color name="gold_soft">#FEF9C3</color>
+    <color name="status_present">#16A34A</color>
+    <color name="status_present_fill">#DCFCE7</color>
+    <color name="status_absent">#DC2626</color>
+    <color name="status_absent_fill">#FEE2E2</color>
+    <color name="status_late">#D97706</color>
+    <color name="status_late_fill">#FEF3C7</color>
+    <color name="status_none">#6B7280</color>
+    <color name="status_none_fill">#F3F4F6</color>
     <color name="white">#FFFFFF</color>
 </resources>
