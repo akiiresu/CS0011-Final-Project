@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
-    public static final int DATABASE_VERSION = 1;
+    public static final int DATABASE_VERSION = 2;
     public static final String DATABASE_NAME = "attendance.db";
 
     private static final String SQL_CREATE_ACCOUNTS =
@@ -59,16 +59,20 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "('nbutaslac', 'NJ SOMEROS BUTASLAC'), " +
                 "('jcueto', 'JANINE MAE CUETO'), " +
                 "('jmunsayac', 'JILLIANE MARGARET V. MUNSAYAC'), " +
-                "('noblan', 'NEO ACHILLES C. OBLAN')");
+                "('noblan', 'NEO ACHILLES C. OBLAN'), " +
+                "('student', 'Demo Student')");
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + AttendanceContract.AccountEntry.TABLE_NAME);
-        db.execSQL("DROP TABLE IF EXISTS " + AttendanceContract.SectionEntry.TABLE_NAME);
-        db.execSQL("DROP TABLE IF EXISTS " + AttendanceContract.StudentEntry.TABLE_NAME);
-        db.execSQL("DROP TABLE IF EXISTS " + AttendanceContract.AttendanceEntry.TABLE_NAME);
-        onCreate(db);
+        if (oldVersion < 2) {
+            db.execSQL("INSERT INTO " + AttendanceContract.AccountEntry.TABLE_NAME + " (" +
+                    AttendanceContract.AccountEntry.COLUMN_USERNAME + ", " +
+                    AttendanceContract.AccountEntry.COLUMN_DISPLAY_NAME + ") " +
+                    "SELECT 'student', 'Demo Student' WHERE NOT EXISTS (SELECT 1 FROM " +
+                    AttendanceContract.AccountEntry.TABLE_NAME + " WHERE " +
+                    AttendanceContract.AccountEntry.COLUMN_USERNAME + " = 'student')");
+        }
     }
 
     // SECTION
@@ -238,5 +242,65 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         AttendanceContract.StudentEntry.TABLE_NAME + " WHERE " +
                         AttendanceContract.StudentEntry.COLUMN_SECTION_ID + " = ?",
                 new Object[]{date, sectionId});
+    }
+
+    public List<Section> getEnrolledSections(String username) {
+        List<Section> result = new ArrayList<>();
+        Cursor cursor = getReadableDatabase().rawQuery(
+                "SELECT DISTINCT sec." + AttendanceContract.SectionEntry._ID + ", sec." +
+                        AttendanceContract.SectionEntry.COLUMN_NAME + " FROM " +
+                        AttendanceContract.SectionEntry.TABLE_NAME + " sec JOIN " +
+                        AttendanceContract.StudentEntry.TABLE_NAME + " stu ON stu." +
+                        AttendanceContract.StudentEntry.COLUMN_SECTION_ID + " = sec." +
+                        AttendanceContract.SectionEntry._ID + " JOIN " +
+                        AttendanceContract.AccountEntry.TABLE_NAME + " a ON a." +
+                        AttendanceContract.AccountEntry._ID + " = stu." +
+                        AttendanceContract.StudentEntry.COLUMN_ACCOUNT_ID + " WHERE a." +
+                        AttendanceContract.AccountEntry.COLUMN_USERNAME + " = ? ORDER BY sec." +
+                        AttendanceContract.SectionEntry.COLUMN_NAME + " COLLATE NOCASE", new String[]{username});
+        while (cursor.moveToNext()) result.add(new Section(cursor.getLong(0), cursor.getString(1)));
+        cursor.close();
+        return result;
+    }
+
+    public long getStudentId(long sectionId, String username) {
+        Cursor cursor = getReadableDatabase().rawQuery(
+                "SELECT stu." + AttendanceContract.StudentEntry._ID + " FROM " +
+                        AttendanceContract.StudentEntry.TABLE_NAME + " stu JOIN " +
+                        AttendanceContract.AccountEntry.TABLE_NAME + " a ON a." +
+                        AttendanceContract.AccountEntry._ID + " = stu." +
+                        AttendanceContract.StudentEntry.COLUMN_ACCOUNT_ID + " WHERE stu." +
+                        AttendanceContract.StudentEntry.COLUMN_SECTION_ID + " = ? AND a." +
+                        AttendanceContract.AccountEntry.COLUMN_USERNAME + " = ? LIMIT 1",
+                new String[]{String.valueOf(sectionId), username});
+        long id = cursor.moveToFirst() ? cursor.getLong(0) : -1;
+        cursor.close();
+        return id;
+    }
+
+    public int getStatus(long studentId, String date) {
+        Cursor cursor = getReadableDatabase().query(AttendanceContract.AttendanceEntry.TABLE_NAME,
+                new String[]{AttendanceContract.AttendanceEntry.COLUMN_STATUS},
+                AttendanceContract.AttendanceEntry.COLUMN_STUDENT_ID + " = ? AND " +
+                        AttendanceContract.AttendanceEntry.COLUMN_DATE + " = ?",
+                new String[]{String.valueOf(studentId), date}, null, null, null);
+        int status = cursor.moveToFirst() ? cursor.getInt(0) : 0;
+        cursor.close();
+        return status;
+    }
+
+    public int[] getStatusCounts(long studentId) {
+        int[] counts = new int[4];
+        Cursor cursor = getReadableDatabase().query(AttendanceContract.AttendanceEntry.TABLE_NAME,
+                new String[]{AttendanceContract.AttendanceEntry.COLUMN_STATUS, "COUNT(*)"},
+                AttendanceContract.AttendanceEntry.COLUMN_STUDENT_ID + " = ?",
+                new String[]{String.valueOf(studentId)},
+                AttendanceContract.AttendanceEntry.COLUMN_STATUS, null, null);
+        while (cursor.moveToNext()) {
+            int status = cursor.getInt(0);
+            if (status >= 1 && status <= 3) counts[status] = cursor.getInt(1);
+        }
+        cursor.close();
+        return counts;
     }
 }

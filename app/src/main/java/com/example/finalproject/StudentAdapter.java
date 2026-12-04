@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
@@ -46,21 +47,25 @@ public class StudentAdapter extends RecyclerView.Adapter<StudentAdapter.VH> {
         h.name.setText(s.name);
         h.initials.setText(initials(s.name));
         h.initials.setBackgroundTintList(ColorStateList.valueOf(
-                ContextCompat.getColor(h.itemView.getContext(), R.color.canvas_dark)));
+                ContextCompat.getColor(h.itemView.getContext(), R.color.gold_soft)));
 
         int colorRes;
-        String icon;
+        int icon;
         String label;
         switch (s.status) {
-            case 1: colorRes = R.color.status_present; icon = "✓"; label = "Present"; break;
-            case 2: colorRes = R.color.status_late;    icon = "L"; label = "Late";    break;
-            case 3: colorRes = R.color.status_absent;  icon = "✕"; label = "Absent";  break;
-            default: colorRes = R.color.status_none;   icon = "–"; label = "Not marked"; break;
+            case 1: colorRes = R.color.status_present_fill; icon = R.drawable.ic_status_check; label = "Present"; break;
+            case 2: colorRes = R.color.status_late_fill; icon = R.drawable.ic_status_late; label = "Late"; break;
+            case 3: colorRes = R.color.status_absent_fill; icon = R.drawable.ic_status_cross; label = "Absent"; break;
+            default: colorRes = R.color.status_none_fill; icon = R.drawable.ic_status_dash; label = "Unmarked"; break;
         }
-        h.statusIcon.setText(icon);
+        h.statusIcon.setImageResource(icon);
+        h.statusIcon.setContentDescription(label);
         h.statusLabel.setText(label);
         h.statusIcon.setBackgroundTintList(ColorStateList.valueOf(
                 ContextCompat.getColor(h.itemView.getContext(), colorRes)));
+        int textColor = s.status == 1 ? R.color.status_present : s.status == 2 ? R.color.status_late
+                : s.status == 3 ? R.color.status_absent : R.color.status_none;
+        h.statusLabel.setTextColor(ContextCompat.getColor(h.itemView.getContext(), textColor));
 
         h.itemView.setOnClickListener(v -> listener.onStatusTap(s));
         h.itemView.setOnLongClickListener(v -> {
@@ -82,7 +87,8 @@ public class StudentAdapter extends RecyclerView.Adapter<StudentAdapter.VH> {
     }
 
     static class VH extends RecyclerView.ViewHolder {
-        final TextView initials, name, statusIcon, statusLabel;
+        final TextView initials, name, statusLabel;
+        final ImageView statusIcon;
 
         VH(View v) {
             super(v);

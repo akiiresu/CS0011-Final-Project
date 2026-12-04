@@ -10,14 +10,14 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="32dp">
+        android:padding="28dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="48dp"
-            android:text="Attendance Portal"
-            android:textColor="@color/canvas_red"
+            android:layout_marginTop="64dp"
+            android:text="Attendance Monitor"
+            android:textColor="@color/canvas_dark"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -25,34 +25,55 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Sign in as a student or teacher"
+            android:text="A better day starts here."
             android:textColor="@color/canvas_text_light"
             android:textSize="16sp" />
 
-        <Spinner
-            android:id="@+id/spinnerRole"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="40dp"
-            android:background="@color/white" />
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="22dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_input"
+            android:orientation="horizontal"
+            android:padding="4dp">
+            <TextView android:id="@+id/tabTeacher" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="Teacher" android:textStyle="bold" android:textSize="15sp" android:contentDescription="Teacher login" />
+            <TextView android:id="@+id/tabStudent" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="Student" android:textStyle="bold" android:textSize="15sp" android:contentDescription="Student login" />
+        </LinearLayout>
+
+        <Spinner
+            android:id="@+id/spinnerRole"
+            android:layout_width="1dp"
+            android:layout_height="1dp"
+            android:visibility="gone" />
 
         <EditText
             android:id="@+id/inputUsername"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_input"
             android:hint="Username"
             android:inputType="text"
-            android:padding="14dp" />
+            android:singleLine="true"
+            android:padding="16dp" />
 
         <EditText
             android:id="@+id/inputPassword"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="56dp"
             android:layout_marginTop="12dp"
+            android:background="@drawable/bg_input"
             android:hint="Password"
             android:inputType="textPassword"
-            android:padding="14dp" />
+            android:singleLine="true"
+            android:padding="16dp" />
 
         <TextView
             android:id="@+id/textLoginError"
@@ -65,16 +86,23 @@
         <Button
             android:id="@+id/btnLogin"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="56dp"
             android:layout_marginTop="20dp"
-            android:backgroundTint="@color/canvas_blue"
-            android:text="Log in"
+            android:background="@drawable/bg_pill"
+            android:backgroundTint="@color/brand_green"
+            android:text="Sign In"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textStyle="bold"
             android:textColor="@color/white" />
+
+        </LinearLayout>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
             android:text="Demo accounts\nTeacher: teacher / password\nStudent: student / password"
             android:textColor="@color/canvas_text_light"
             android:textSize="14sp" />
