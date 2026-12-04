@@ -1,6 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-    <item android:id="@+id/action_enroll" android:title="Enroll students" app:showAsAction="never" />
-    <item android:id="@+id/action_mark_all" android:title="Mark all present" app:showAsAction="never" />
+    <item
+        android:id="@+id/action_new_section"
+        android:title="＋ New section"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_switch_section"
+        android:title="Switch section"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_delete_section"
+        android:title="Delete section"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_enroll"
+        android:title="Enroll students"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_mark_all"
+        android:title="Mark all present"
+        app:showAsAction="never" />
 </menu>
