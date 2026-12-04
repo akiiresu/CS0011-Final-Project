@@ -21,4 +21,8 @@
         android:id="@+id/action_mark_all"
         android:title="Mark all present"
         app:showAsAction="never" />
+    <item
+        android:id="@+id/action_logout"
+        android:title="Logout"
+        app:showAsAction="never" />
 </menu>
