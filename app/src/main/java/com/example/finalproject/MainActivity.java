@@ -39,6 +39,12 @@ public class MainActivity extends AppCompatActivity implements StudentAdapter.Li
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        if (!AuthSession.isLoggedIn(this) || !AuthSession.getRole(this).equals("teacher")) {
+            AuthSession.logOut(this);
+            return;
+        }
+
         setContentView(R.layout.activity_main);
 
         db = new DatabaseHelper(this);
@@ -172,6 +178,9 @@ public class MainActivity extends AppCompatActivity implements StudentAdapter.Li
         } else if (item.getItemId() == R.id.action_mark_all) {
             db.markAllPresent(dateKey());
             refresh();
+            return true;
+        } else if (item.getItemId() == R.id.action_logout) {
+            AuthSession.logOut(this);
             return true;
         }
         return super.onOptionsItemSelected(item);

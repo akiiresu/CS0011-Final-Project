@@ -3,4 +3,5 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item android:id="@+id/action_enroll" android:title="Enroll students" app:showAsAction="never" />
     <item android:id="@+id/action_mark_all" android:title="Mark all present" app:showAsAction="never" />
+    <item android:id="@+id/action_logout" android:title="Log out" app:showAsAction="never" />
 </menu>
