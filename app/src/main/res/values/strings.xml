@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">Final Project</string>
+    <string-array name="login_roles">
+        <item>Teacher</item>
+        <item>Student</item>
+    </string-array>
 </resources>
