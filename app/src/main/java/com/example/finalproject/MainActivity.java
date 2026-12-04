@@ -360,7 +360,6 @@ public class MainActivity extends AppCompatActivity implements StudentAdapter.Li
         }
         return super.onOptionsItemSelected(item);
     }
-}
 
     private void toast(String msg) {
         Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
